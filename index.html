@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investor Mandate Questionnaire — Tellon Capital</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a3260;
+    --gold: #b8965a;
+    --gold-light: #d4b07a;
+    --gold-pale: #f5efe4;
+    --cream: #faf8f4;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --text-mid: #4a4a6a;
+    --text-light: #8a8aaa;
+    --border: #e2d9cc;
+    --border-focus: #b8965a;
+    --selected-bg: #0f1f3d;
+    --selected-text: #ffffff;
+    --radius: 2px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .header-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 40px 44px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .logo-block { display: flex; flex-direction: column; gap: 4px; }
+  .logo-wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .logo-sub {
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .gold-rule {
+    width: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+    align-self: stretch;
+    flex-shrink: 0;
+  }
+  .header-title-block { flex: 1; }
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .header-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.04em;
+    line-height: 1.7;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .progress-track {
+    height: 2px;
+    background: var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 0 0;
+    text-align: right;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  /* INTRO NOTE */
+  .intro-note {
+    border-left: 2px solid var(--gold);
+    padding: 14px 20px;
+    background: var(--white);
+    margin-bottom: 40px;
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.75;
+  }
+  .intro-note strong { color: var(--navy); font-weight: 500; }
+
+  /* SECTIONS */
+  .form-section {
+    margin-bottom: 36px;
+    background: var(--white);
+    border: 1px solid var(--border);
+  }
+  .section-head {
+    background: var(--navy);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .section-body { padding: 28px 24px; display: flex; flex-direction: column; gap: 28px; }
+
+  /* HIGHLIGHT SECTION (UK) */
+  .form-section.highlight { border-color: var(--gold); }
+  .form-section.highlight .section-head { background: var(--gold); }
+  .form-section.highlight .section-num { color: var(--navy); }
+  .form-section.highlight .section-title { color: var(--navy); }
+
+  /* QUESTION */
+  .q-item {}
+  .q-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .q-hint {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  /* PILL OPTIONS */
+  .options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt {
+    padding: 7px 16px;
+    border: 1px solid var(--border);
+    background: var(--cream);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-mid);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+    letter-spacing: 0.01em;
+    user-select: none;
+  }
+  .opt:hover { border-color: var(--gold); color: var(--navy); background: var(--gold-pale); }
+  .opt.selected { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .opt input { display: none; }
+
+  /* DIVIDER */
+  .q-divider { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+
+  /* READINESS */
+  .readiness-bar { display: flex; gap: 4px; margin-top: 4px; }
+  .r-dot {
+    flex: 1;
+    height: 8px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .r-dot:hover { background: var(--gold-pale); border-color: var(--gold); }
+  .r-dot.active { background: var(--gold); border-color: var(--gold); }
+  .r-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-light); margin-top: 6px; letter-spacing: 0.04em; }
+
+  /* TEXTAREA */
+  textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--cream);
+    padding: 12px 14px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+    transition: border-color 0.15s;
+    border-radius: 0;
+  }
+  textarea:focus { border-color: var(--gold-border); border-color: var(--border-focus); background: var(--white); }
+  textarea::placeholder { color: var(--text-light); font-style: italic; }
+
+  /* TEXT INPUT */
+  .text-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--cream);
+    padding: 10px 14px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+    border-radius: 0;
+  }
+  .text-input:focus { border-color: var(--border-focus); background: var(--white); }
+  .text-input::placeholder { color: var(--text-light); font-style: italic; }
+  .input-row { display: flex; gap: 16px; }
+  .input-row .input-group { flex: 1; }
+  .input-label { font-size: 12px; color: var(--text-mid); margin-bottom: 6px; letter-spacing: 0.04em; display: block; }
+
+  /* SUBMIT */
+  .submit-area {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .submit-btn {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 16px 56px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+  }
+  .submit-btn:hover { background: var(--navy-mid); }
+  .submit-note { font-size: 12px; color: var(--text-light); text-align: center; font-style: italic; }
+
+  /* CONFIRMATION */
+  .confirmation {
+    display: none;
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 48px 40px;
+    text-align: center;
+    margin-top: 32px;
+  }
+  .conf-icon {
+    width: 48px; height: 48px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--gold);
+    font-size: 20px;
+  }
+  .conf-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .conf-text { font-size: 13px; color: var(--text-mid); line-height: 1.8; max-width: 420px; margin: 0 auto; }
+
+  /* SUMMARY */
+  .summary-block {
+    display: none;
+    background: var(--white);
+    border: 1px solid var(--border);
+    margin-top: 32px;
+  }
+  .summary-head {
+    background: var(--navy);
+    padding: 14px 24px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gold-light);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .summary-body { padding: 0; }
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
+  }
+  .sum-row:last-child { border-bottom: none; }
+  .sum-key { font-size: 12px; color: var(--text-light); letter-spacing: 0.04em; flex-shrink: 0; min-width: 180px; }
+  .sum-val { font-size: 13px; font-weight: 500; color: var(--navy); text-align: right; }
+  .investor-profile-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    margin: 20px 24px 0;
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 24px 40px;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.06em;
+    line-height: 1.8;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .header-inner { flex-direction: column; gap: 20px; padding: 32px 20px 28px; }
+    .gold-rule { display: none; }
+    main { padding: 24px 16px 60px; }
+    .progress-wrap { padding: 0 16px; }
+    .section-body { padding: 20px 16px; }
+    .input-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-wordmark">Tellon</div>
+      <div class="logo-sub">Capital</div>
+    </div>
+    <div class="gold-rule"></div>
+    <div class="header-title-block">
+      <div class="header-title">Investor Mandate Questionnaire</div>
+      <div class="header-desc">Confidential · Real Estate Investment Appetite Survey<br>Please complete all sections and submit at your convenience</div>
+    </div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+  <div class="progress-label" id="progress-label">0% complete</div>
+</div>
+
+<main>
+
+  <div class="intro-note">
+    <strong>Thank you for taking the time to complete this questionnaire.</strong> Your responses will allow Tellon Capital to identify real estate investment opportunities aligned with your mandate. All information provided is treated in the strictest confidence and will not be shared with third parties without your consent. This process typically takes 5–8 minutes.
+  </div>
+
+  <!-- CONTACT DETAILS -->
+  <div class="form-section">
+    <div class="section-head">
+      <span class="section-num">Contact</span>
+      <span class="section-title">Your Details</span>
+    </div>
+    <div class="section-body">
+      <div class="q-item">
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">Full name</label>
+            <input type="text" class="text-input" id="contact-name" placeholder="e.g. James Robertson">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Organisation</label>
+            <input type="text" class="text-input" id="contact-org" placeholder="e.g. Smith Family Office">
+          </div>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="input-row">
+          <div class="input-group">
+            <label class="input-label">Email address</label>
+            <input type="email" class="text-input" id="contact-email" placeholder="name@organisation.com">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Telephone (optional)</label>
+            <input type="tel" class="text-input" id="contact-tel" placeholder="+44 20 XXXX XXXX">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UK INTEREST -->
+  <div class="form-section highlight">
+    <div class="section-head">
+      <span class="section-num">&#x25C6;</span>
+      <span class="section-title">UK Investment Interest</span>
+    </div>
+    <div class="section-body">
+      <div class="q-item">
+        <div class="q-label">Are you interested in investing in the UK?</div>
+        <div class="q-hint">Including UK real estate across all sectors and structures</div>
+        <div class="options" data-q="uk_interest" data-multi="false">
+          <label class="opt"><input type="radio" name="uk_interest" value="Yes — actively looking">Yes — actively looking</label>
+          <label class="opt"><input type="radio" name="uk_interest" value="Yes — open to the right opportunity">Yes — open to the right opportunity</label>
+          <label class="opt"><input type="radio" name="uk_interest" value="Currently exploring">Currently exploring</label>
+          <label class="opt"><input type="radio" name="uk_interest" value="Not at this time">Not at this time</label>
+        </div>
+      </div>
+      <hr class="q-divider">
+      <div class="q-item">
+        <div class="q-label">Does UK real estate specifically interest you?</div>
+        <div class="options" data-q="uk_re_interest" data-multi="false">
+          <label class="opt"><input type="radio" name="uk_re_interest" value="Yes — primary focus">Yes — primary focus</label>
+          <label class="opt"><input type="radio" name="uk_re_interest" value="Yes — part of a broader portfolio">Yes — part of a broader portfolio</label>
+          <label class="opt"><input type="radio" name="uk_re_interest" value="Open to it, not exclusively">Open to it, not exclusively</label>
+          <label class="opt"><input type="radio" name="uk_re_interest" value="Not specifically">Not specifically</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: INVESTOR PROFILE -->
+  <div class="form-section">
+    <div class="section-head">
+      <span class="section-num">I</span>
+      <span class="section-title">Investor Profile</span>
+    </div>
+    <div class="section-body">
+      <div class="q-item">
+        <div class="q-label">What type of investor are you?</div>
+        <div class="options" data-q="type" data-multi="false">
+          <label class="opt"><input type="radio" name="type" value="Family office">Family office</label>
+          <label class="opt"><input type="radio" name="type" value="Private investor / HNW">Private investor / HNW</label>
+          <label class="opt"><input type="radio" name="type" value="Institutional">Institutional</label>
+          <label class="opt"><input type="radio" name="type" value="Fund / LP">Fund / LP</label>
+          <label class="opt"><input type="radio" name="type" value="UHNW individual">UHNW individual</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-label">Where are you domiciled?</div>
+        <div class="options" data-q="domicile" data-multi="false">
+          <label class="opt"><input type="radio" name="domicile" value="UK">UK</label>
+          <label class="opt"><input type="radio" name="domicile" value="Europe (ex-UK)">Europe (ex-UK)</label>
+          <label class="opt"><input type="radio" name="domicile" value="Middle East">Middle East</label>
+          <label class="opt"><input type="radio" name="domicile" value="Asia Pacific">Asia Pacific</label>
+          <label class="opt"><input type="radio" name="domicile" value="Americas">Americas</label>
+          <label class="opt"><input type="radio" name="domicile" value="Other">Other</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: INVESTMENT OBJECTIVES -->
+  <div class="form-section">
+    <div class="section-head">
+      <span class="section-num">II</span>
+      <span class="section-title">Investment Objectives</span>
+    </div>
+    <div class="section-body">
+      <div class="q-item">
+        <div class="q-label">What is your primary investment objective?</div>
+        <div class="options" data-q="objective" data-multi="false">
+          <label class="opt"><input type="radio" name="objective" value="Income / yield">Income / yield</label>
+          <label class="opt"><input type="radio" name="objective" value="Capital appreciation">Capital appreciation</label>
+          <label class="opt"><input type="radio" name="objective" value="Balanced return">Balanced return</label>
+          <label class="opt"><input type="radio" name="objective" value="Capital preservation">Capital preservation</label>
+          <label class="opt"><input type="radio" name="objective" value="ESG / impact">ESG / impact</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-label">What is your target net IRR?</div>
+        <div class="options" data-q="irr" data-multi="false">
+          <label class="opt"><input type="radio" name="irr" value="<8%">&lt;8%</label>
+          <label class="opt"><input type="radio" name="irr" value="8–12%">8–12%</label>
+          <label class="opt"><input type="radio" name="irr" value="12–15%">12–15%</label>
+          <label class="opt"><input type="radio" name="irr" value="15–20%">15–20%</label>
+          <label class="opt"><input type="radio" name="irr" value=">20%">&gt;20%</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-label">What is your preferred investment hold period?</div>
+        <div class="options" data-q="hold" data-multi="false">
+          <label class="opt"><input type="radio" name="hold" value="<2 years">&lt;2 years</label>
+          <label class="opt"><input type="radio" name="hold" value="2–5 years">2–5 years</label>
+          <label class="opt"><input type="radio" name="hold" value="5–10 years">5–10 years</label>
+          <label class="opt"><input type="radio" name="hold" value="10+ years">10+ years</label>
+          <label class="opt"><input type="radio" name="hold" value="Open-ended">Open-ended</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: SECTOR & GEOGRAPHY -->
+  <div class="form-section">
+    <div class="section-head">
+      <span class="section-num">III</span>
+      <span class="section-title">Sector &amp; Geography</span>
+    </div>
+    <div class="section-body">
+      <div class="q-item">
+        <div class="q-label">Which sectors are you interested in?</div>
+        <div class="q-hint">Select all that apply</div>
+        <div class="options" data-q="sector" data-multi="true">
+          <label class="opt"><input type="checkbox" value="Prime London offices">Prime London offices</label>
+          <label class="opt"><input type="checkbox" value="Regional offices">Regional offices</label>
+          <label class="opt"><input type="checkbox" value="Hotels & hospitality">Hotels &amp; hospitality</label>
+          <label class="opt"><input type="checkbox" value="Residential">Residential</label>
+          <label class="opt"><input type="checkbox" value="Industrial & logistics">Industrial &amp; logistics</label>
+          <label class="opt"><input type="checkbox" value="Retail">Retail</label>
+          <label class="opt"><input type="checkbox" value="Life sciences / lab">Life sciences / lab</label>
+          <label class="opt"><input type="checkbox" value="Student housing">Student housing</label>
+          <label class="opt"><input type="checkbox" value="Data centres">Data centres</label>
+          <label class="opt"><input type="checkbox" value="Mixed-use">Mixed-use</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-label">Preferred geography?</div>
+        <div class="q-hint">Select all that apply</div>
+        <div class="options" data-q="geo" data-multi="true">
+          <label class="opt"><input type="checkbox" value="Central London">Central London</label>
+          <label class="opt"><input type="checkbox" value="Greater London">Greater London</label>
+          <label class="opt"><input type="checkbox" value="UK regional cities">UK regional cities</label>
+          <label class="opt"><input type="checkbox" value="Western Europe">Western Europe</label>
+          <label class="opt"><input type="checkbox" value="Pan-European">Pan-European</label>
+          <label class="opt"><input type="checkbox" value="Global">Global</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: RISK & STRUCTURE -->
+  <div class="form-section">
+    <div class="section-head">
+      <span class="section-num">IV</span>
+      <span class="section-title">Risk &amp; Structure</span>
+    </div>
+    <div class="section-body">
+      <div class="q-item">
+        <div class="q-label">What risk profile best describes your appetite?</div>
+        <div class="options" data-q="risk" data-multi="false">
+          <label class="opt"><input type="radio" name="risk" value="Core">Core</label>
+          <label class="opt"><input type="radio" name="risk" value="Core-plus">Core-plus</label>
+          <label class="opt"><input type="radio" name="risk" value="Value-add">Value-add</label>
+          <label class="opt"><input type="radio" name="risk" value="Opportunistic">Opportunistic</label>
+          <label class="opt"><input type="radio" name="risk" value="Debt / mezzanine">Debt / mezzanine</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-label">Preferred investment structure?</div>
+        <div class="q-hint">Select all that apply</div>
+        <div class="options" data-q="structure" data-multi="true">
+          <label class="opt"><input type="checkbox" value="Direct asset acquisition">Direct asset acquisition</label>
+          <label class="opt"><input type="checkbox" value="Club deal / JV">Club deal / JV</label>
+          <label class="opt"><input type="checkbox" value="Closed-end fund">Closed-end fund</label>
+          <label class="opt"><input type="checkbox" value="Open-end fund">Open-end fund</label>
+          <label class="opt"><input type="checkbox" value="Senior debt">Senior debt</label>
+          <label class="opt"><input type="checkbox" value="Mezzanine / preferred equity">Mezzanine / preferred equity</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-label">Are you comfortable with leverage on investments?</div>
+        <div class="options" data-q="leverage" data-multi="false">
+          <label class="opt"><input type="radio" name="leverage" value="Unleveraged only">Unleveraged only</label>
+          <label class="opt"><input type="radio" name="leverage" value="Low (up to 40% LTV)">Low (up to 40% LTV)</label>
+          <label class="opt"><input type="radio" name="leverage" value="Moderate (40–60% LTV)">Moderate (40–60% LTV)</label>
+          <label class="opt"><input type="radio" name="leverage" value="Higher (60%+ LTV)">Higher (60%+ LTV)</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: TICKET SIZE -->
+  <div class="form-section">
+    <div class="section-head">
+      <span class="section-num">V</span>
+      <span class="section-title">Ticket Size &amp; Deployment</span>
+    </div>
+    <div class="section-body">
+      <div class="q-item">
+        <div class="q-label">What is your typical equity ticket size per deal?</div>
+        <div class="options" data-q="ticket" data-multi="false">
+          <label class="opt"><input type="radio" name="ticket" value="£100k–£1m">£100k–£1m</label>
+          <label class="opt"><input type="radio" name="ticket" value="£1m–£5m">£1m–£5m</label>
+          <label class="opt"><input type="radio" name="ticket" value="£5m–£15m">£5m–£15m</label>
+          <label class="opt"><input type="radio" name="ticket" value="£15m–£50m">£15m–£50m</label>
+          <label class="opt"><input type="radio" name="ticket" value="£50m–£150m">£50m–£150m</label>
+          <label class="opt"><input type="radio" name="ticket" value="£150m+">£150m+</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-label">How much capital are you looking to deploy in the next 12–24 months?</div>
+        <div class="options" data-q="deploy" data-multi="false">
+          <label class="opt"><input type="radio" name="deploy" value="<£10m">&lt;£10m</label>
+          <label class="opt"><input type="radio" name="deploy" value="£10m–£50m">£10m–£50m</label>
+          <label class="opt"><input type="radio" name="deploy" value="£50m–£200m">£50m–£200m</label>
+          <label class="opt"><input type="radio" name="deploy" value="£200m–£500m">£200m–£500m</label>
+          <label class="opt"><input type="radio" name="deploy" value="£500m+">£500m+</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-label">Current deployment readiness</div>
+        <div class="q-hint">1 = actively exploring · 10 = ready to transact immediately</div>
+        <div class="readiness-bar" id="readiness-bar">
+          <div class="r-dot" data-val="1"></div>
+          <div class="r-dot" data-val="2"></div>
+          <div class="r-dot" data-val="3"></div>
+          <div class="r-dot" data-val="4"></div>
+          <div class="r-dot" data-val="5"></div>
+          <div class="r-dot" data-val="6"></div>
+          <div class="r-dot" data-val="7"></div>
+          <div class="r-dot" data-val="8"></div>
+          <div class="r-dot" data-val="9"></div>
+          <div class="r-dot" data-val="10"></div>
+        </div>
+        <div class="r-labels"><span>Exploring</span><span id="readiness-val" style="color:var(--navy);font-weight:500;"></span><span>Ready to transact</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: ESG -->
+  <div class="form-section">
+    <div class="section-head">
+      <span class="section-num">VI</span>
+      <span class="section-title">ESG &amp; Restrictions</span>
+    </div>
+    <div class="section-body">
+      <div class="q-item">
+        <div class="q-label">Do you have ESG or sustainability requirements?</div>
+        <div class="options" data-q="esg" data-multi="false">
+          <label class="opt"><input type="radio" name="esg" value="No formal requirements">No formal requirements</label>
+          <label class="opt"><input type="radio" name="esg" value="Prefer but not mandatory">Prefer but not mandatory</label>
+          <label class="opt"><input type="radio" name="esg" value="Mandatory ESG criteria">Mandatory ESG criteria</label>
+          <label class="opt"><input type="radio" name="esg" value="Net zero / impact focused">Net zero / impact focused</label>
+        </div>
+      </div>
+      <div class="q-item">
+        <div class="q-label">Any sectors or geographies you will not invest in?</div>
+        <textarea id="restrictions" placeholder="e.g. No retail, no single-tenant assets outside London…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: OTHER -->
+  <div class="form-section">
+    <div class="section-head">
+      <span class="section-num">VII</span>
+      <span class="section-title">Additional Comments</span>
+    </div>
+    <div class="section-body">
+      <div class="q-item">
+        <div class="q-label">Is there anything else we should know about your investment mandate or preferences?</div>
+        <textarea id="comments" placeholder="e.g. Preference for off-market deals, specific counterparty requirements, co-investment appetite, previous UK real estate experience…"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" onclick="submitForm()">Submit Questionnaire</button>
+    <div class="submit-note">By submitting this form you consent to Tellon Capital retaining your responses for the purpose of deal origination and investor matching. Your data will not be shared with third parties without your explicit consent.</div>
+  </div>
+
+  <!-- CONFIRMATION -->
+  <div class="confirmation" id="confirmation">
+    <div class="conf-icon">&#10003;</div>
+    <div class="conf-title">Thank you for your response</div>
+    <div class="conf-text">Your questionnaire has been received by Tellon Capital. A member of our team will review your mandate and be in touch shortly to discuss opportunities aligned with your investment objectives.</div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-block" id="summary-block">
+    <div class="summary-head">Response Summary — Tellon Capital Investor Mandate</div>
+    <div id="investor-badge-wrap"></div>
+    <div class="summary-body" id="summary-body"></div>
+  </div>
+
+</main>
+
+<footer>
+  Tellon Capital &nbsp;·&nbsp; Investor Mandate Questionnaire &nbsp;·&nbsp; Strictly Confidential<br>
+  All responses are treated in accordance with applicable data protection legislation.<br>
+  Enquiries: <a href="mailto:invest@telloncapital.com">invest@telloncapital.com</a>
+</footer>
+
+<script>
+const answers = {};
+let readiness = 0;
+
+document.querySelectorAll('.options').forEach(group => {
+  const q = group.dataset.q;
+  const multi = group.dataset.multi === 'true';
+  group.querySelectorAll('.opt').forEach(opt => {
+    opt.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const input = opt.querySelector('input');
+      const val = input.value;
+      if (multi) {
+        const isSelected = opt.classList.contains('selected');
+        opt.classList.toggle('selected');
+        input.checked = !isSelected;
+        if (!answers[q]) answers[q] = [];
+        if (!isSelected) {
+          if (!answers[q].includes(val)) answers[q].push(val);
+        } else {
+          answers[q] = answers[q].filter(v => v !== val);
+        }
+      } else {
+        group.querySelectorAll('.opt').forEach(o => {
+          o.classList.remove('selected');
+          const inp = o.querySelector('input');
+          if (inp) inp.checked = false;
+        });
+        opt.classList.add('selected');
+        input.checked = true;
+        answers[q] = val;
+      }
+      updateProgress();
+    });
+  });
+});
+
+document.getElementById('readiness-bar').querySelectorAll('.r-dot').forEach(dot => {
+  dot.addEventListener('click', () => {
+    readiness = parseInt(dot.dataset.val);
+    answers['readiness'] = readiness;
+    document.getElementById('readiness-bar').querySelectorAll('.r-dot').forEach(d => {
+      d.classList.toggle('active', parseInt(d.dataset.val) <= readiness);
+    });
+    document.getElementById('readiness-val').textContent = readiness + ' / 10';
+    updateProgress();
+  });
+});
+
+function updateProgress() {
+  const required = ['uk_interest','uk_re_interest','type','domicile','objective','irr','hold','sector','geo','risk','structure','leverage','ticket','deploy','readiness','esg'];
+  const filled = required.filter(k => answers[k] && (Array.isArray(answers[k]) ? answers[k].length > 0 : true)).length;
+  const pct = Math.round((filled / required.length) * 100);
+  document.getElementById('progress').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = pct + '% complete';
+}
+
+function riskProfile() {
+  const r = answers['risk'] || '';
+  const irr = answers['irr'] || '';
+  if (r === 'Opportunistic' || irr === '>20%') return 'Opportunistic Investor';
+  if (r === 'Value-add' || irr === '15–20%') return 'Value-add Investor';
+  if (r === 'Core-plus') return 'Core-plus Investor';
+  if (r === 'Core' || irr === '<8%') return 'Core / Income-focused Investor';
+  if (r === 'Debt / mezzanine') return 'Debt / Credit Investor';
+  return 'Mixed Profile';
+}
+
+async function submitForm() {
+  const btn = document.querySelector('.submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+
+  const name = document.getElementById('contact-name').value || '—';
+  const org = document.getElementById('contact-org').value || '—';
+  const email = document.getElementById('contact-email').value || '—';
+  const tel = document.getElementById('contact-tel').value || '—';
+
+  const rows = [
+    ['Name', name],
+    ['Organisation', org],
+    ['Email', email],
+    ['Telephone', tel],
+    ['UK investment interest', answers['uk_interest'] || '—'],
+    ['UK real estate specifically', answers['uk_re_interest'] || '—'],
+    ['Investor type', answers['type'] || '—'],
+    ['Domicile', answers['domicile'] || '—'],
+    ['Primary objective', answers['objective'] || '—'],
+    ['Target net IRR', answers['irr'] || '—'],
+    ['Hold period', answers['hold'] || '—'],
+    ['Sectors of interest', (answers['sector'] || []).join(', ') || '—'],
+    ['Preferred geography', (answers['geo'] || []).join(', ') || '—'],
+    ['Risk appetite', answers['risk'] || '—'],
+    ['Investment structure', (answers['structure'] || []).join(', ') || '—'],
+    ['Leverage comfort', answers['leverage'] || '—'],
+    ['Equity ticket per deal', answers['ticket'] || '—'],
+    ['Capital to deploy (12–24m)', answers['deploy'] || '—'],
+    ['Deployment readiness', readiness ? readiness + ' / 10' : '—'],
+    ['ESG requirements', answers['esg'] || '—'],
+    ['Restrictions', document.getElementById('restrictions').value || '—'],
+    ['Additional comments', document.getElementById('comments').value || '—'],
+  ];
+
+  const profile = riskProfile();
+
+  // Build payload for Formspree
+  const payload = {};
+  rows.forEach(([k, v]) => { payload[k] = v; });
+  payload['Investor Profile'] = profile;
+  payload['_subject'] = 'New Investor Mandate — ' + (org !== '—' ? org : name);
+
+  try {
+    const res = await fetch('https://formspree.io/f/mvzdlppv', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const resData = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      console.warn('Formspree response:', res.status, resData);
+      // Still show confirmation but note the issue
+      showConfirmation(rows, profile);
+      const note = document.createElement('div');
+      note.style.cssText = 'background:#fff3cd;border:1px solid #e2d9cc;padding:14px 20px;margin-top:16px;font-size:13px;color:#856404;text-align:center;';
+      note.textContent = 'Your response summary is shown below. The email delivery encountered an issue (code ' + res.status + '). Please verify your Formspree form ID is active and your email is confirmed at formspree.io/forms.';
+      document.getElementById('confirmation').after(note);
+      return;
+    }
+
+    showConfirmation(rows, profile);
+
+  } catch (err) {
+    console.error('Submission error:', err);
+    // Show confirmation anyway so the user sees their summary
+    showConfirmation(rows, profile);
+    const note = document.createElement('div');
+    note.style.cssText = 'background:#fff3cd;border:1px solid #e2d9cc;padding:14px 20px;margin-top:16px;font-size:13px;color:#856404;text-align:center;';
+    note.textContent = 'Your response summary is shown below. Email delivery could not be confirmed — this may be a network or CORS issue. If you opened this file locally, try hosting it on a web server or enable the form URL in Formspree settings.';
+    document.getElementById('confirmation').after(note);
+  }
+}
+
+function showConfirmation(rows, profile) {
+  document.getElementById('investor-badge-wrap').innerHTML = `<div style="padding:16px 24px 0;"><span class="investor-profile-badge">${profile}</span></div>`;
+  document.getElementById('summary-body').innerHTML = rows.map(([k,v]) =>
+    `<div class="sum-row"><span class="sum-key">${k}</span><span class="sum-val">${v}</span></div>`
+  ).join('');
+  document.getElementById('confirmation').style.display = 'block';
+  document.getElementById('summary-block').style.display = 'block';
+  document.getElementById('confirmation').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelector('.submit-area').style.display = 'none';
+}
+</script>
+</body>
+</html>
